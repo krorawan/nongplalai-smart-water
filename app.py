@@ -332,11 +332,11 @@ with tab2:
                 "ประเภท": "พื้นที่เลือกปัจจุบัน" if name == selected_sub else "ตำบลรับน้ำในโครงการ"
             })
         df_map = pd.DataFrame(map_rows)
-        fig_map = go.Figure(go.Scattermapbox(
+        fig_map = go.Figure(go.Scattermap(
             lat=df_map["lat"],
             lon=df_map["lon"],
             mode="markers+text",
-            marker=go.scattermapbox.Marker(
+            marker=go.scattermap.Marker(
                 size=df_map["ขนาด"],
                 color=["#01579b" if t == "อ่างเก็บน้ำ" else ("#d32f2f" if t == "พื้นที่เลือกปัจจุบัน" else "#2e7d32") for t in df_map["ประเภท"]]
             ),
@@ -344,8 +344,8 @@ with tab2:
             textposition="top center"
         ))
         fig_map.update_layout(
-            mapbox_style="open-street-map",
-            mapbox=dict(center=dict(lat=12.92, lon=101.29), zoom=10.2),
+            map_style="open-street-map",
+            map=dict(center=dict(lat=12.92, lon=101.29), zoom=10.2),
             title="แผนที่โครงข่ายส่งน้ำอ่างเก็บน้ำหนองปลาไหล - 4 ตำบลรับน้ำ จ.ระยอง",
             height=340,
             margin=dict(l=10, r=10, t=40, b=10)
